@@ -3,23 +3,23 @@ import { SectionReveal } from "@/components/motion/section-reveal";
 
 export function AboutSection() {
   return (
-    <section id="about" className="container py-24">
+    <section id="about" className="container section-space">
       <SectionReveal>
         <SectionHeading
-          eyebrow="About"
-          title="Focused Shopify Engineering, Not Generic Development"
-          description="I specialize exclusively in Shopify and help teams transform storefront complexity into scalable, conversion-driven systems."
+          eyebrow="Professional summary"
+          title="Shopify depth across storefronts, apps, and APIs"
+          description="Four years of hands-on work across production ecommerce projects, from custom themes and reusable sections to full-stack integrations and performance improvements."
         />
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            "Over 3+ years, I have worked across 3 companies building and scaling Shopify storefronts.",
-            "I solve performance bottlenecks, conversion issues, and architecture debt in growing stores.",
-            "Deep specialization in Shopify allows faster delivery, better reliability, and measurable business outcomes."
-          ].map((item) => (
-            <div key={item} className="rounded-2xl border border-border/70 bg-card/70 p-6 shadow-soft">
-              <p className="text-sm leading-relaxed text-muted-foreground">{item}</p>
-            </div>
-          ))}
+        <div className="grid gap-8 border-y border-border py-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <p className="text-2xl font-medium leading-snug text-foreground">
+            60+ Shopify stores developed, customized, optimized, or maintained.
+          </p>
+          <ul className="grid gap-4 text-sm leading-6 text-muted-foreground sm:grid-cols-2">
+            <li>Custom Shopify themes, sections, metafields, and OS 2.0 architecture.</li>
+            <li>Private and public Shopify apps plus third-party integrations.</li>
+            <li>React, Next.js, Node.js, REST, and GraphQL ecommerce development.</li>
+            <li>Core Web Vitals, technical SEO, responsive UX, and page-speed work.</li>
+          </ul>
         </div>
       </SectionReveal>
     </section>

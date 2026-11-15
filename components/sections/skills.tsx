@@ -5,17 +5,18 @@ import { SectionHeading } from "@/components/section-heading";
 import { skills } from "@/lib/data";
 
 const groups = [
-  { title: "Core Shopify", items: skills.core },
-  { title: "Advanced Shopify", items: skills.advanced },
-  { title: "Performance", items: skills.performance },
-  { title: "Frontend", items: skills.frontend }
+  { title: "Shopify", items: skills.shopify },
+  { title: "Frontend", items: skills.frontend },
+  { title: "Backend & APIs", items: skills.backend },
+  { title: "Performance & SEO", items: skills.performance },
+  { title: "Tools", items: skills.tools }
 ];
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="container py-24">
-      <SectionHeading eyebrow="Skills" title="Deep Shopify Capability Across Architecture, Scale, and Performance" />
-      <div className="grid gap-5 md:grid-cols-2">
+    <section id="skills" className="container section-space">
+      <SectionHeading eyebrow="Technical capability" title="A Shopify-first, full-stack toolkit" description="Skills used across storefront development, app integrations, APIs, performance, and delivery workflows." />
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {groups.map((group, idx) => (
           <motion.div
             key={group.title}
@@ -23,7 +24,7 @@ export function SkillsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: idx * 0.06 }}
-            className="rounded-2xl border border-border/70 bg-card/70 p-6 shadow-soft"
+            className={`surface-card p-6 ${idx === 0 ? "lg:col-span-2" : ""}`}
           >
             <h3 className="text-lg font-medium">{group.title}</h3>
             <div className="mt-4 flex flex-wrap gap-2">

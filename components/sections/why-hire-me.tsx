@@ -2,7 +2,7 @@ import { SectionHeading } from "@/components/section-heading";
 
 const points = [
   "Shopify specialization",
-  "3+ years experience",
+  "4 years experience",
   "Performance mindset",
   "Clean scalable code",
   "Problem solving",

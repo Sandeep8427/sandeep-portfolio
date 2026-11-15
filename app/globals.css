@@ -3,14 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --background: 220 31% 8%;
+  --font-heading: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --background: 222 33% 7%;
   --foreground: 210 40% 98%;
-  --card: 223 29% 11%;
+  --card: 222 27% 10%;
   --card-foreground: 210 40% 96%;
-  --border: 218 22% 20%;
+  --border: 218 19% 22%;
   --muted: 220 20% 17%;
   --muted-foreground: 218 16% 70%;
-  --primary: 196 91% 61%;
+  --primary: 201 94% 63%;
   --primary-foreground: 222 47% 12%;
   --accent: 153 63% 42%;
   --accent-foreground: 210 40% 98%;
@@ -28,8 +30,7 @@ body {
 
 body {
   @apply bg-background text-foreground antialiased;
-  background-image: radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
-    radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 35%);
+  background-image: radial-gradient(circle at 14% -5%, rgba(56, 189, 248, 0.09), transparent 32%);
 }
 
 h1,
@@ -37,4 +38,55 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 7rem;
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+
+.section-space {
+  @apply py-20 md:py-28;
+}
+
+.surface-card {
+  @apply rounded-2xl border border-border/80 bg-card/75 shadow-soft backdrop-blur-sm;
+}
+
+.status-pill {
+  @apply inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs font-medium text-muted-foreground;
+}
+
+.icon-tile {
+  @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background text-primary;
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 32%);
+  background-size: 48px 48px, 48px 48px, auto;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

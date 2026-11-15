@@ -1,15 +1,16 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export function PageLoader() {
   const [loading, setLoading] = useState(true);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 950);
+    const timer = setTimeout(() => setLoading(false), reduceMotion ? 0 : 650);
     return () => clearTimeout(timer);
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <AnimatePresence>

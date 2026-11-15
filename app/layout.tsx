@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { CursorGlow } from "@/components/effects/cursor-glow";
-import { PageLoader } from "@/components/effects/page-loader";
+import { MotionProvider } from "@/components/providers/motion-provider";
 
-const title = "Sandeep Singh | Senior Shopify Developer Portfolio";
+const title = "Sandeep Singh | Shopify Developer & Engineer";
 const description =
-  "Senior Shopify Developer and Shopify Engineer portfolio focused on Liquid, Shopify Plus, performance optimization, checkout extensibility, and scalable ecommerce implementation.";
-
-const heading = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-heading"
-});
-
-const body = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-body"
-});
+  "Shopify Developer with 4 years of experience across 60+ production stores, specializing in Liquid, Shopify OS 2.0, apps, APIs, and storefront performance.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sandeep-shopify-portfolio.dev"),
+  metadataBase: new URL("https://sandeep-portfolio-ecom.vercel.app"),
   title,
   description,
   openGraph: {
@@ -49,6 +38,11 @@ const personSchema = {
   name: "Sandeep Singh",
   jobTitle: "Shopify Developer",
   description,
+  url: "https://sandeep-portfolio-ecom.vercel.app",
+  sameAs: [
+    "https://github.com/Sandeep8427",
+    "https://www.linkedin.com/in/sandeep-singh-134b7a36b"
+  ],
   knowsAbout: [
     "Shopify Theme Development",
     "Shopify Plus",
@@ -62,16 +56,17 @@ const personSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} dark`}>
+    <html lang="en" className="dark">
       <body className="font-[var(--font-body)]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <LenisProvider />
-        <CursorGlow />
-        <PageLoader />
-        {children}
+        <MotionProvider>
+          <LenisProvider />
+          <CursorGlow />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

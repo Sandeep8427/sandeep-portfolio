@@ -2,9 +2,14 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { useReducedMotion } from "framer-motion";
 
 export function LenisProvider() {
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
+    if (reduceMotion) return;
+
     const lenis = new Lenis({
       duration: 1.1,
       smoothWheel: true
@@ -21,7 +26,7 @@ export function LenisProvider() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [reduceMotion]);
 
   return null;
 }
