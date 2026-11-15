@@ -30,20 +30,31 @@ test("homepage exposes accurate job-contact destinations", async () => {
   assert.doesNotMatch(html, /hello@sandeepsingh\.dev/);
 });
 
-test("homepage includes the recruiter-first section structure", async () => {
+test("homepage renders the Shopify developer-console structure", async () => {
   const html = await load();
 
-  for (const id of ["about", "experience", "projects", "skills", "education", "contact"]) {
+  for (const id of ["about", "skills", "projects", "experience", "education", "faq", "contact"]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
 
+  assert.match(html, /Sandeep Singh/);
+  assert.match(html, /shopify-dev\.sh/i);
+  assert.match(html, /Tools of the Shopify Trade/i);
+  assert.match(html, /Selected Shopify Work/i);
+  assert.match(html, /Professional Journey/i);
+  assert.match(html, /Quick Answers/i);
+  assert.match(html, /Hire Me/i);
   assert.match(html, /Bachelor of Computer Applications/);
-  assert.match(html, /Selected Shopify storefront work/i);
   assert.doesNotMatch(
     html,
     /fixed inset-0 z-50 flex items-center justify-center bg-background/,
     "the initial HTML must not contain a blocking page-loader overlay"
   );
+  assert.doesNotMatch(html, /style="opacity:0[^\"]*"/, "core content must be visible before client animation starts");
+  assert.doesNotMatch(html, /Building production Shopify experiences that scale/i);
+  assert.doesNotMatch(html, /Rahul Dhiman|Ask Nova|GPT-4\/AI/i);
+  const skillsMarkup = html.match(/<section id="skills"[\s\S]*?<section id="projects"/)?.[0] ?? "";
+  assert.doesNotMatch(skillsMarkup, />\s*(?:95|90|88|85|82|80|78)%\s*</i);
 });
 
 test("a selected case study remains reachable without sole-ownership claims", async () => {

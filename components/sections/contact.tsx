@@ -1,38 +1,11 @@
-import { Download, Mail, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/data";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="container section-space">
-      <div className="surface-card relative overflow-hidden p-8 text-center md:p-14">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
-        <p className="text-xs uppercase tracking-[0.24em] text-primary">Open to opportunities</p>
-        <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
-          Looking for a Shopify developer who can work across themes, apps, and APIs?
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl leading-7 text-muted-foreground">
-          I&apos;m interested in Shopify developer and ecommerce engineering roles where production quality, maintainability, and storefront performance matter.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button asChild>
-            <a href={`mailto:${profile.email}`}><Mail className="mr-2 h-4 w-4" /> {profile.email}</a>
-          </Button>
-          <Button variant="secondary" asChild>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin className="mr-2 h-4 w-4" /> LinkedIn
-            </a>
-          </Button>
-          <Button variant="ghost" asChild>
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              <Github className="mr-2 h-4 w-4" /> GitHub
-            </a>
-          </Button>
-          <Button variant="ghost" asChild>
-            <a href={profile.resume}><Download className="mr-2 h-4 w-4" /> Resume</a>
-          </Button>
-        </div>
-      </div>
+    <section id="contact" className="container pb-20 pt-6 md:pb-28">
+      <div className="console-card relative overflow-hidden p-7 sm:p-10 md:p-14"><div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl" /><div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end"><div><p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">07 / Let&apos;s work together</p><h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.035em] sm:text-5xl md:text-6xl">Build the next better Shopify experience.</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">I&apos;m open to Shopify developer and ecommerce engineering roles where maintainable code, storefront quality, and measurable performance matter.</p><div className="mt-8 flex flex-wrap gap-3"><Button asChild><a href={`mailto:${profile.email}`}><Mail className="mr-2 h-4 w-4" /> Hire Me</a></Button><Button variant="secondary" asChild><a href={profile.resume}><Download className="mr-2 h-4 w-4" /> Resume</a></Button></div></div><div className="grid gap-3 text-sm"><a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-8 rounded-xl border border-border bg-background/60 px-5 py-4 text-muted-foreground transition hover:border-primary/50 hover:text-primary"><span className="flex items-center gap-3"><Github className="h-4 w-4" /> GitHub</span><ArrowUpRight className="h-4 w-4" /></a><a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-8 rounded-xl border border-border bg-background/60 px-5 py-4 text-muted-foreground transition hover:border-primary/50 hover:text-primary"><span className="flex items-center gap-3"><Linkedin className="h-4 w-4" /> LinkedIn</span><ArrowUpRight className="h-4 w-4" /></a><a href={`mailto:${profile.email}`} className="flex items-center justify-between gap-8 rounded-xl border border-border bg-background/60 px-5 py-4 text-muted-foreground transition hover:border-primary/50 hover:text-primary"><span className="flex items-center gap-3"><Mail className="h-4 w-4" /> Email</span><ArrowUpRight className="h-4 w-4" /></a></div></div></div>
     </section>
   );
 }

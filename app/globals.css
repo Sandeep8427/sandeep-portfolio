@@ -5,17 +5,17 @@
 :root {
   --font-heading: "Space Grotesk", "Segoe UI", sans-serif;
   --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  --background: 222 33% 7%;
-  --foreground: 210 40% 98%;
-  --card: 222 27% 10%;
-  --card-foreground: 210 40% 96%;
-  --border: 218 19% 22%;
-  --muted: 220 20% 17%;
-  --muted-foreground: 218 16% 70%;
-  --primary: 201 94% 63%;
-  --primary-foreground: 222 47% 12%;
-  --accent: 153 63% 42%;
-  --accent-foreground: 210 40% 98%;
+  --background: 135 23% 3%;
+  --foreground: 137 33% 96%;
+  --card: 132 28% 5%;
+  --card-foreground: 137 33% 96%;
+  --border: 135 24% 13%;
+  --muted: 134 20% 10%;
+  --muted-foreground: 136 10% 60%;
+  --primary: 81 48% 51%;
+  --primary-foreground: 135 35% 6%;
+  --accent: 159 100% 39%;
+  --accent-foreground: 137 33% 96%;
 }
 
 * {
@@ -30,7 +30,8 @@ body {
 
 body {
   @apply bg-background text-foreground antialiased;
-  background-image: radial-gradient(circle at 14% -5%, rgba(56, 189, 248, 0.09), transparent 32%);
+  background-image: radial-gradient(circle at 16% -8%, rgba(149, 191, 71, 0.11), transparent 30%),
+    radial-gradient(circle at 88% 18%, rgba(0, 199, 129, 0.06), transparent 24%);
 }
 
 h1,
@@ -54,11 +55,11 @@ section[id] {
 }
 
 .section-space {
-  @apply py-20 md:py-28;
+  @apply py-20 md:py-28 lg:py-32;
 }
 
 .surface-card {
-  @apply rounded-2xl border border-border/80 bg-card/75 shadow-soft backdrop-blur-sm;
+  @apply rounded-2xl border border-border/90 bg-card/80 shadow-soft backdrop-blur-sm;
 }
 
 .status-pill {
@@ -66,13 +67,28 @@ section[id] {
 }
 
 .icon-tile {
-  @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background text-primary;
+  @apply inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-background text-primary;
+}
+
+.console-card {
+  @apply overflow-hidden rounded-2xl border border-border bg-[#071009]/90 shadow-premium;
+}
+
+.code-pill {
+  @apply rounded-md border border-primary/20 bg-primary/[0.06] px-2.5 py-1 font-mono text-[11px] text-primary;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, #f1f8f3 12%, #b6e76d 58%, #00c781 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-grid {
   background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 32%);
+    radial-gradient(circle at 20% 20%, rgba(149, 191, 71, 0.14), transparent 32%);
   background-size: 48px 48px, 48px 48px, auto;
   mask-image: linear-gradient(to bottom, black, transparent 90%);
 }

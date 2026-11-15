@@ -16,8 +16,23 @@ export const profile = {
 export const stats = [
   { value: "4 years", label: "Shopify development" },
   { value: "60+", label: "Production stores" },
-  { value: "3", label: "Shopify-focused teams" },
-  { value: "Full stack", label: "Themes, apps & APIs" }
+  { value: "3", label: "Shopify-focused teams" }
+] as const;
+
+export const skillHighlights = [
+  { name: "Liquid", detail: "Theme architecture", level: "Core", icon: "braces" },
+  { name: "OS 2.0", detail: "Sections everywhere", level: "Core", icon: "blocks" },
+  { name: "Shopify APIs", detail: "REST & GraphQL", level: "Advanced", icon: "network" },
+  { name: "React / Next.js", detail: "Custom experiences", level: "Advanced", icon: "code" },
+  { name: "Shopify Apps", detail: "Embedded workflows", level: "Production", icon: "app" },
+  { name: "Performance", detail: "CWV & technical SEO", level: "Production", icon: "gauge" }
+] as const;
+
+export const capabilityRows = [
+  { label: "Theme systems", detail: "Liquid, sections, metafields, metaobjects", level: "Core" },
+  { label: "App & API work", detail: "Node.js, REST, GraphQL, integrations", level: "Advanced" },
+  { label: "Storefront engineering", detail: "React, Next.js, Remix, TypeScript", level: "Advanced" },
+  { label: "Conversion performance", detail: "Core Web Vitals, SEO, responsive UX", level: "Production" }
 ] as const;
 
 export const skills = {
@@ -88,6 +103,33 @@ export const education = [
     institution: "Govt. Sr. Sec. School, Pabri",
     score: "82%",
     year: "2015"
+  }
+] as const;
+
+export const faqs = [
+  {
+    question: "What kind of Shopify roles are you looking for?",
+    answer: "Shopify Developer and ecommerce engineering roles where I can work across themes, apps, APIs, storefront performance, and maintainable production systems."
+  },
+  {
+    question: "Do you work with Shopify Plus?",
+    answer: "Yes. My Shopify toolkit includes Shopify Plus, Checkout Extensibility, Shopify Functions, Flow, and API-led integrations."
+  },
+  {
+    question: "Can you build beyond Liquid themes?",
+    answer: "Yes. I work with React, Next.js, Remix, Node.js, REST, and GraphQL for custom storefronts, apps, and integrations."
+  },
+  {
+    question: "How much production experience do you have?",
+    answer: "I have four years of Shopify experience across 60+ production stores and three Shopify-focused teams."
+  },
+  {
+    question: "Do you handle performance and technical SEO?",
+    answer: "Yes. Core Web Vitals, responsive implementation, image strategy, lazy loading, page speed, and technical SEO are part of my regular delivery work."
+  },
+  {
+    question: "Where are you based?",
+    answer: "I am based in Rajpura, Punjab, and I am open to Shopify developer opportunities."
   }
 ] as const;
 
